@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // Neon ke liye yahan postgresql hona chahiye
+  url      = env("DATABASE_URL")
+}
+
+// Model wahi rahega, bas ID ki type badal jayegi (Postgres ke liye)
+model Car {
+  id          Int      @id @default(autoincrement()) // MongoDB wala ObjectId yahan nahi chalta
+  name        String
+  model       String
+  price       Float
+  category    String   // Enum bhi use kar sakte hain, abhi string rakha hai asaan karne ke liye
+  image       String
+  speed       String
+  engine      String
+  description String?
+  createdAt   DateTime @default(now())
+}
